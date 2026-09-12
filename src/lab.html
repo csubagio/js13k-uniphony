@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uniphony Sound Lab</title>
+<style>
+  * { padding: 0; margin: 0 }
+  :root { color-scheme: dark; font: 16px system-ui; background: #100d1d; color: #f7efff }
+  body { max-width: 1100px; margin: auto; padding: 24px; background: radial-gradient(circle at top, #392458, #100d1d 45%) fixed }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 20px }
+  h1 { margin: 0; font-size: 2.4rem }
+  h2 { margin-bottom: 8px; color: #ffb8ee }
+  p { color: #c8bad7 } a { color: #86e4ff }
+  section { margin: 20px 0; padding: 18px; border: 1px solid #6c4d87; border-radius: 16px; background: #171126cc }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px }
+  button { min-width: 58px; padding: 10px 14px; border: 1px solid #8f70ad; border-radius: 9px; background: #302044; color: inherit; font: inherit; cursor: pointer }
+  button:hover, button.active, button.selected { background: #a33f98; border-color: #ff9ceb }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 }
+  label { display: grid; gap: 4px; color: #c8bad7; font-size: .86rem }
+  input, select { box-sizing: border-box; min-width: 90px; padding: 8px; border: 1px solid #8f70ad; border-radius: 7px; background: #211631; color: inherit; font: inherit }
+  input[type=checkbox] { min-width: 0; padding: 0 }
+  #arp-pattern { width: 230px }
+
+  #clock { flex-basis: 100%; display: flex; gap: 12px }
+  #clock span { flex: 1; display: flex; gap: 4px }
+  #clock i { flex: 1; aspect-ratio: 1; border-radius: 50%; background: #352743; box-shadow: inset 0 0 0 1px #705584 }
+  #clock i.active { background: #ff8ee6; box-shadow: 0 0 12px #ff8ee6 }
+
+  #looper-rows { margin: 0.5em 0 }
+  #looper-rows div { display: flex; gap: 4px; margin-bottom: 4px; }
+  #looper-rows select { width: 8em; font-size: 80% }
+  #looper-rows canvas { flex:2; width:1em; border-radius: .3em; border: 4px solid #271932; }
+  #looper-rows canvas.active { border: 4px solid #813c72; }
+  #looper-rows div.selected canvas.active { border: 4px solid #ff80e3; }
+  #looper-rows button.live { min-width: 4em; padding: 4px }
+  #looper-rows div.selected button.live.active { background: #a33f98; border-color: #ff9ceb }
+  #looper button.recording { background: #500; color: #f00; border-color: #f00; }
+  #looper div.recording canvas.active { border: 4px solid #ff0404; }
+
+  #drum-grid { display: grid; gap: 7px; margin: 18px 0; overflow-x: auto }
+  .drum-grid-row { display: grid; grid-template-columns: 92px minmax(620px, 1fr); align-items: center; gap: 8px }
+  .drum-grid-row > button { overflow: hidden; padding: 6px; text-overflow: ellipsis; white-space: nowrap }
+  .drum-grid-row span { display: flex; gap: 3px }
+  .drum-grid-row span button { min-width: 0; flex: 1; padding: 0; aspect-ratio: 1; border-radius: 3px; background: #352743 }
+  .drum-grid-row span button.measure { margin-left: 7px }
+  .drum-grid-row span button.hit { background: #a33f98; border-color: #ff9ceb }
+  .drum-grid-row span button[data-tone="1"] { background: #612d8c }
+  .drum-grid-row span button[data-tone="2"] { background: #81318c }
+  .drum-grid-row span button[data-tone="3"] { background: #a33f78 }
+  .drum-grid-row span button[data-tone="4"] { background: #a95855 }
+  .drum-grid-row span button[data-tone="5"] { background: #a87945 }
+  .drum-grid-row span button.playing { box-shadow: 0 0 0 2px #86e4ff, 0 0 10px #86e4ff }
+  .mixer { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 24px }
+  .mixer label { grid-template-columns: 1fr 42px; align-items: center }
+  .mixer input { grid-column: 1; width: 100%; padding: 0; accent-color: #ff74dd }
+  .mixer output { grid-column: 2; grid-row: 1 / 3; text-align: right }
+  .effects { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px }
+  .pad { position: relative; aspect-ratio: 1.5; border: 1px solid #8f70ad; border-radius: 12px; touch-action: none; cursor: crosshair; overflow: hidden;
+    background: linear-gradient(0deg, #553064, transparent), linear-gradient(90deg, #172d52, #8e286c) }
+  .cursor { position: absolute; width: 18px; height: 18px; margin: -10px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 12px white; pointer-events: none }
+  .readout { display: flex; justify-content: space-between; margin-top: 6px; color: #c8bad7; font-size: .86rem }
+  small { color: #aa9bb8 }
+</style>
+<body>
+<header><div><h1>Uniphony Sound Lab</h1>
+</div><a href="/">Open game</a></header>
+<main></main>
+<!--GAME-->
+</body>
+</html>
